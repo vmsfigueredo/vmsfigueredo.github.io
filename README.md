@@ -22,12 +22,13 @@ npm run preview        # serve o build localmente
 | --- | --- |
 | Textos da interface (PT e EN) | `src/lib/i18n/translations.js` |
 | Experiência, projetos, formação, contatos | `src/lib/data.js` |
-| Países do mapa de viagens | `src/lib/travel.js` |
-| Cores, fonte e estilos do artigo | `src/app.css` |
+| Times remotos (placa de distâncias) e países visitados | `src/lib/travel.js` |
+| Link do Troco na App Store | `TROCO_STORE_URL` em `src/lib/data.js` |
+| Design system: cores, tipografia, espaço, motion, placas e botões | `src/app.css` |
 | Artigos do blog | `content/posts/*.md` (veja `content/README.md`) |
 | Currículos em PDF | `resume/*.md`, depois `npm run resume` |
 | Imagem de compartilhamento | `scripts/og/og.html` gera `static/og.png` |
-| Mapa pontilhado | `scripts/build-world-map.js` gera `static/world-dots.svg` |
+| Mapa pontilhado | `scripts/build-world-map.js` gera `static/world-dots.svg` (sem uso na home atual) |
 
 `/troco` e `/quanto` são páginas de produto independentes, com estilos próprios.
 

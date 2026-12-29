@@ -23,7 +23,7 @@ export const copy = {
 			features: 'Recursos',
 			currencies: 'Moedas',
 			privacy: 'Privacidade',
-			beta: 'Pedir acesso beta',
+			download: 'Baixar na App Store',
 			languageLabel: 'Idioma'
 		},
 		hero: {
@@ -31,8 +31,8 @@ export const copy = {
 			title: 'Seu dinheiro não para na fronteira. Seu controle também não deveria.',
 			description:
 				'Contas, cartões, transações e orçamentos em várias moedas, reunidos em uma visão clara e pessoal.',
-			appStoreStatus: 'Em breve na App Store',
-			beta: 'Pedir acesso beta'
+			appStoreStatus: 'Disponível na App Store',
+			download: 'Baixar na App Store'
 		},
 		currencies: {
 			eyebrow: 'Nove moedas, uma rotina',
@@ -137,11 +137,10 @@ export const copy = {
 			],
 			formats: 'Aceita arquivos OFX, QFX, QBO e CSV.',
 			note: 'Em desenvolvimento. Ainda não está disponível no app.',
-			next: {
-				status: 'Em breve',
+			screenshot: {
 				title: 'Um print do banco vira lançamento.',
 				description:
-					'A próxima etapa: tire um print do app do seu banco e o Troco lê uma transação ou a lista inteira. A leitura é feita pelo modelo de IA do próprio iPhone, offline. A imagem não sai do aparelho.'
+					'Tire um print do app do seu banco e o Troco lê uma transação ou a lista inteira. A leitura é feita pelo modelo de IA do próprio iPhone, offline. A imagem não sai do aparelho.'
 			}
 		},
 		privacy: {
@@ -180,16 +179,12 @@ export const copy = {
 			note:
 				'Quando um recurso usa o modelo da Apple no aparelho, o processamento acontece localmente. iCloud, App Store e cotações de câmbio seguem como descrito na política de privacidade.'
 		},
-		cta: {
-			join: 'Acessar o beta público',
-			hint: 'Sem cadastro: envie o e-mail do seu Apple ID e respondemos com o convite.'
-		},
 		finalCta: {
 			title: 'Uma relação mais clara com o seu dinheiro começa aqui.',
 			description:
-				'Troco está chegando à App Store. Enquanto isso, o beta público está aberto no TestFlight.',
-			appStoreStatus: 'Em breve na App Store',
-			beta: 'Pedir acesso beta'
+				'O Troco já está na App Store, para iPhone.',
+			appStoreStatus: 'Disponível na App Store',
+			download: 'Baixar na App Store'
 		},
 		footer: {
 			privacy: 'Privacidade',
@@ -204,10 +199,6 @@ export const copy = {
 			transactions: 'Lista de transações com valores originais e convertidos.',
 			planning: 'Agenda do mês com recorrências, faturas de cartão e compromissos vencidos.',
 			wallet: 'Carteira com contas e cartões organizados por moeda.'
-		},
-		mail: {
-			subject: 'Acesso beta ao Troco',
-			body: 'Olá! Quero testar o Troco.\n\nE-mail do meu Apple ID (para o convite): '
 		}
 	},
 	en: {
@@ -220,7 +211,7 @@ export const copy = {
 			features: 'Features',
 			currencies: 'Currencies',
 			privacy: 'Privacy',
-			beta: 'Request beta access',
+			download: 'Get it on the App Store',
 			languageLabel: 'Language'
 		},
 		hero: {
@@ -228,8 +219,8 @@ export const copy = {
 			title: "Your money doesn't stop at the border. Your control shouldn't either.",
 			description:
 				'Accounts, cards, transactions, and budgets across currencies, brought together in one clear, personal view.',
-			appStoreStatus: 'Coming soon on the App Store',
-			beta: 'Request beta access'
+			appStoreStatus: 'Available on the App Store',
+			download: 'Get it on the App Store'
 		},
 		currencies: {
 			eyebrow: 'Nine currencies, one routine',
@@ -334,11 +325,10 @@ export const copy = {
 			],
 			formats: 'Accepts OFX, QFX, QBO, and CSV files.',
 			note: 'In development. Not yet available in the app.',
-			next: {
-				status: 'Coming soon',
+			screenshot: {
 				title: 'A screenshot from your bank becomes an entry.',
 				description:
-					'Next up: take a screenshot of your banking app and Troco reads one transaction or the whole list. The reading runs on the iPhone\'s own AI model, offline. The image never leaves your device.'
+					'Take a screenshot of your banking app and Troco reads one transaction or the whole list. The reading runs on the iPhone\'s own AI model, offline. The image never leaves your device.'
 			}
 		},
 		privacy: {
@@ -377,16 +367,12 @@ export const copy = {
 			note:
 				'When a feature uses Apple\'s on-device model, processing happens locally. iCloud, the App Store, and exchange rates work as described in the privacy policy.'
 		},
-		cta: {
-			join: 'Join the public beta',
-			hint: 'No sign-up: send the email of your Apple ID and we will reply with the invite.'
-		},
 		finalCta: {
 			title: 'A clearer relationship with your money starts here.',
 			description:
-				'Troco is coming to the App Store. In the meantime, the public beta is open on TestFlight.',
-			appStoreStatus: 'Coming soon on the App Store',
-			beta: 'Request beta access'
+				'Troco is on the App Store, for iPhone.',
+			appStoreStatus: 'Available on the App Store',
+			download: 'Get it on the App Store'
 		},
 		footer: {
 			privacy: 'Privacy',
@@ -401,10 +387,6 @@ export const copy = {
 			transactions: 'Transaction list with original and converted amounts.',
 			planning: 'Monthly agenda with recurring entries, card statements, and overdue commitments.',
 			wallet: 'Wallet with accounts and cards organized by currency.'
-		},
-		mail: {
-			subject: 'Troco beta access',
-			body: 'Hello! I would like to try Troco.\n\nMy Apple ID email (for the invite): '
 		}
 	},
 	es: {
@@ -417,7 +399,7 @@ export const copy = {
 			features: 'Funciones',
 			currencies: 'Monedas',
 			privacy: 'Privacidad',
-			beta: 'Solicitar acceso beta',
+			download: 'Descargar en la App Store',
 			languageLabel: 'Idioma'
 		},
 		hero: {
@@ -425,8 +407,8 @@ export const copy = {
 			title: 'Tu dinero no se detiene en la frontera. Tu control tampoco debería hacerlo.',
 			description:
 				'Cuentas, tarjetas, movimientos y presupuestos en varias monedas, reunidos en una vista clara y personal.',
-			appStoreStatus: 'Próximamente en la App Store',
-			beta: 'Solicitar acceso beta'
+			appStoreStatus: 'Disponible en la App Store',
+			download: 'Descargar en la App Store'
 		},
 		currencies: {
 			eyebrow: 'Nueve monedas, una rutina',
@@ -531,11 +513,10 @@ export const copy = {
 			],
 			formats: 'Acepta archivos OFX, QFX, QBO y CSV.',
 			note: 'En desarrollo. Todavía no está disponible en la app.',
-			next: {
-				status: 'Próximamente',
+			screenshot: {
 				title: 'Una captura de tu banco se vuelve un movimiento.',
 				description:
-					'Lo siguiente: haz una captura de la app de tu banco y Troco lee un movimiento o la lista completa. La lectura la hace el modelo de IA del propio iPhone, sin conexión. La imagen no sale del dispositivo.'
+					'Haz una captura de la app de tu banco y Troco lee un movimiento o la lista completa. La lectura la hace el modelo de IA del propio iPhone, sin conexión. La imagen no sale del dispositivo.'
 			}
 		},
 		privacy: {
@@ -574,16 +555,12 @@ export const copy = {
 			note:
 				'Cuando una función usa el modelo de Apple en el dispositivo, el procesamiento ocurre localmente. iCloud, la App Store y los tipos de cambio funcionan como describe la política de privacidad.'
 		},
-		cta: {
-			join: 'Acceder a la beta pública',
-			hint: 'Sin registro: envía el correo de tu Apple ID y respondemos con la invitación.'
-		},
 		finalCta: {
 			title: 'Una relación más clara con tu dinero empieza aquí.',
 			description:
-				'Troco llegará a la App Store. Mientras tanto, la beta pública está abierta en TestFlight.',
-			appStoreStatus: 'Próximamente en la App Store',
-			beta: 'Solicitar acceso beta'
+				'Troco ya está en la App Store, para iPhone.',
+			appStoreStatus: 'Disponible en la App Store',
+			download: 'Descargar en la App Store'
 		},
 		footer: {
 			privacy: 'Privacidad',
@@ -598,10 +575,6 @@ export const copy = {
 			transactions: 'Lista de movimientos con importes originales y convertidos.',
 			planning: 'Agenda del mes con recurrencias, facturas de tarjeta y compromisos vencidos.',
 			wallet: 'Cartera con cuentas y tarjetas organizadas por moneda.'
-		},
-		mail: {
-			subject: 'Acceso beta a Troco',
-			body: '¡Hola! Quiero probar Troco.\n\nCorreo de mi Apple ID (para la invitación): '
 		}
 	}
 };

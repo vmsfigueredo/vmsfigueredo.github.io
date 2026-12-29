@@ -7,7 +7,7 @@ tags: ["Liderança", "Arquitetura", "Times"]
 translationKey: "technical-leadership"
 ---
 
-Meu caminho para a liderança técnica nasceu do trabalho de entrega. Em uma empresa anterior, fui promovido a Líder Técnico após doze meses e liderei cinco desenvolvedores. Na Join Tecnologia, fui promovido após três meses e acrescentei coordenação técnica, revisão de código e alinhamento com stakeholders às minhas responsabilidades full stack.
+Meu caminho para a liderança técnica nasceu do trabalho de entrega. Em uma empresa anterior, liderei cinco desenvolvedores como Líder Técnico. Na Join Tecnologia, somei coordenação técnica, revisão de código e alinhamento com stakeholders às minhas responsabilidades full stack.
 
 ## Tornar as decisões visíveis
 

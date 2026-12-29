@@ -20,11 +20,11 @@ export const experience = {
     footerNote: 'Finanças pessoais, sem fronteiras.',
     faqTitle: 'Antes de começar.', faqLabel: 'Perguntas frequentes',
     faqs: [
-      ['Já posso baixar o Troco?', 'O Troco está chegando à App Store. Até lá, o beta público está aberto no TestFlight: é só tocar em "Acessar o beta público".'],
+      ['Já posso baixar o Troco?', 'Sim. O Troco está na App Store, para iPhone: é só tocar em "Baixar na App Store".'],
       ['O Troco conecta à minha conta bancária?', 'Não. Os lançamentos são manuais: você organiza receitas, despesas, transferências, contas e cartões no app. A importação de extratos traz movimentações de arquivos OFX, QFX ou CSV que você escolher.'],
       ['Como funciona o compartilhamento?', 'Você pode compartilhar o livro-caixa da casa. A pessoa convidada pode ler e editar todo o livro-caixa compartilhado.'],
       ['Preciso criar uma conta?', 'O Troco não tem cadastro próprio. A sincronização entre dispositivos usa sua conta do iCloud, com os serviços da Apple.'],
-      ['O Troco usa inteligência artificial?', 'Sim, a do próprio iPhone. Com Apple Intelligence, o modelo do aparelho ajuda a entender o extrato do seu banco, e a leitura acontece no iPhone. A próxima etapa é transformar prints do app do banco em lançamentos, também offline.']
+      ['O Troco usa inteligência artificial?', 'Sim, a do próprio iPhone. Com Apple Intelligence, o modelo do aparelho ajuda a entender o extrato do seu banco, e a leitura acontece no iPhone. Ele também transforma prints do app do banco em lançamentos, offline.']
     ]
   },
   en: {
@@ -47,11 +47,11 @@ export const experience = {
     footerNote: 'Personal finance without borders.',
     faqTitle: 'Before you begin.', faqLabel: 'Frequently asked questions',
     faqs: [
-      ['Can I download Troco yet?', 'Troco is coming to the App Store. Until then, the public beta is open on TestFlight: just tap "Join the public beta".'],
+      ['Can I download Troco yet?', 'Yes. Troco is on the App Store, for iPhone: just tap "Get it on the App Store".'],
       ['Does Troco connect to my bank?', 'No. Entries are manual: you organize income, expenses, transfers, accounts, and cards in the app. Statement import brings in transactions from OFX, QFX, or CSV files you choose.'],
       ['How does sharing work?', 'Troco lets you share your household ledger. An invited person can read and edit the entire shared ledger.'],
       ['Do I need to create an account?', 'Troco has no proprietary sign-up. Device synchronization uses your iCloud account through Apple services.'],
-      ['Does Troco use artificial intelligence?', "Yes, the iPhone's own. With Apple Intelligence, the on-device model helps read your bank statement, and the reading happens on the iPhone. Next, screenshots of your banking app will become entries, offline as well."]
+      ['Does Troco use artificial intelligence?', "Yes, the iPhone's own. With Apple Intelligence, the on-device model helps read your bank statement, and the reading happens on the iPhone. It also turns screenshots of your banking app into entries, offline."]
     ]
   },
   es: {
@@ -74,11 +74,11 @@ export const experience = {
     footerNote: 'Finanzas personales sin fronteras.',
     faqTitle: 'Antes de empezar.', faqLabel: 'Preguntas frecuentes',
     faqs: [
-      ['¿Ya puedo descargar Troco?', 'Troco llegará pronto a la App Store. Mientras tanto, la beta pública está abierta en TestFlight: solo toca "Acceder a la beta pública".'],
+      ['¿Ya puedo descargar Troco?', 'Sí. Troco está en la App Store, para iPhone: solo toca "Descargar en la App Store".'],
       ['¿Troco se conecta a mi banco?', 'No. Los registros son manuales: tú organizas ingresos, gastos, transferencias, cuentas y tarjetas en la app. La importación de extractos trae movimientos de archivos OFX, QFX o CSV que elijas.'],
       ['¿Cómo funciona el uso compartido?', 'Troco permite compartir el libro de cuentas del hogar. La persona invitada puede leer y editar todo el libro compartido.'],
       ['¿Necesito crear una cuenta?', 'Troco no tiene un registro propio. La sincronización entre dispositivos usa tu cuenta de iCloud mediante servicios de Apple.'],
-      ['¿Troco usa inteligencia artificial?', 'Sí, la del propio iPhone. Con Apple Intelligence, el modelo del dispositivo ayuda a entender el extracto de tu banco, y la lectura ocurre en el iPhone. Lo siguiente es convertir capturas de la app del banco en movimientos, también sin conexión.']
+      ['¿Troco usa inteligencia artificial?', 'Sí, la del propio iPhone. Con Apple Intelligence, el modelo del dispositivo ayuda a entender el extracto de tu banco, y la lectura ocurre en el iPhone. También convierte capturas de la app del banco en movimientos, sin conexión.']
     ]
   }
 };
@@ -94,6 +94,3 @@ export const productViews = [
 // Smart import screens live in /troco/screenshots/<lang>/import-<n>.webp. Set status to 'soon' to bring
 // back the "coming soon" badge and note if the feature is pulled from a release.
 export const importFeature = { status: 'available', screens: 4 };
-
-// Public TestFlight link. While empty, every beta CTA falls back to the email request.
-export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/cNhJCue9';

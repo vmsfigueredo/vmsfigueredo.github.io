@@ -1,99 +1,216 @@
 <script>
+	import { onDestroy } from 'svelte';
 	import { reveal } from '$lib/actions/reveal.js';
 	import { contact } from '$lib/data.js';
-	import { t } from '$lib/i18n/index.js';
-	import Icon from './Icon.svelte';
+	import { t, locale } from '$lib/i18n/index.js';
+	import Destination from './Destination.svelte';
 
-	let copied = $state('');
+	/** @type {'idle' | 'copied' | 'failed'} */
+	let status = $state('idle');
+	/** @type {ReturnType<typeof setTimeout> | undefined} */
+	let timer;
+	onDestroy(() => clearTimeout(timer));
 
-	/** @param {string} value @param {string} key */
-	async function copy(value, key) {
+	async function copyEmail() {
+		clearTimeout(timer);
 		try {
-			await navigator.clipboard.writeText(value);
-			copied = key;
-			setTimeout(() => (copied = ''), 1800);
+			await navigator.clipboard.writeText(contact.email);
+			status = 'copied';
 		} catch {
-			/* clipboard blocked: the visible value can still be selected */
+			status = 'failed';
 		}
+		timer = setTimeout(() => (status = 'idle'), 2400);
 	}
 
-	const rows = $derived([
-		{
-			key: 'email',
-			icon: 'mail',
-			label: $t.contact.email,
-			value: contact.email,
-			href: `mailto:${contact.email}`,
-			external: false,
-			copy: contact.email
-		},
-		{
-			key: 'whatsapp',
-			icon: 'message',
-			label: $t.contact.whatsapp,
-			value: contact.phone,
-			href: contact.whatsapp,
-			external: true,
-			copy: contact.phone
-		},
-		{
-			key: 'linkedin',
-			icon: 'linkedin',
-			label: $t.contact.linkedin,
-			value: 'in/vmsfigueredo',
-			href: contact.linkedin,
-			external: true,
-			copy: ''
-		}
-	]);
+	const message = $derived(
+		{ idle: '', copied: $t.contact.copied, failed: $t.contact.copyFailed }[status]
+	);
 </script>
 
-<section id="contact" aria-labelledby="contact-title" class="py-20">
-	<div class="mx-auto max-w-6xl px-6">
-		<div
-			use:reveal
-			class="grid items-center gap-10 rounded-3xl bg-band p-7 text-band-fg sm:p-12 md:grid-cols-[1.15fr_0.85fr] lg:p-14 dark:border dark:border-border"
-		>
-			<div>
-				<p class="text-[13px] font-bold tracking-[0.08em] text-accent-ring uppercase dark:text-accent">
-					{$t.contact.kicker}
-				</p>
-				<h2 id="contact-title" class="mt-2 text-3xl font-extrabold tracking-[-0.025em] sm:text-[34px]">
-					{$t.contact.title}
-				</h2>
-				<p class="mt-3 max-w-md leading-relaxed text-band-muted">{$t.contact.lead}</p>
-			</div>
+<section id="contact" aria-labelledby="contact-title">
+	<div class="wrap">
+		<div class="plate on-sign">
+			<div class="inner">
+				<div class="photo" data-reveal="mask" use:reveal={{ threshold: 0.3 }}>
+					<img
+						src="/vitor.webp"
+						srcset="/vitor-480.webp 480w, /vitor.webp 800w"
+						sizes="(min-width: 44rem) 28rem, 92vw"
+						width="800"
+						height="1000"
+						loading="lazy"
+						decoding="async"
+						alt="Vitor Figueredo"
+					/>
+				</div>
 
-			<ul class="flex flex-col gap-2.5">
-				{#each rows as row (row.key)}
-					<li class="flex gap-2">
-						<a
-							href={row.href}
-							target={row.external ? '_blank' : undefined}
-							rel={row.external ? 'noopener noreferrer' : undefined}
-							class="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border border-white/12 bg-white/6 px-4 py-3.5 text-[15px] font-medium transition-colors hover:bg-white/12"
-						>
-							<span class="flex min-w-0 items-center gap-3">
-								<Icon name={row.icon} size={18} />
-								<span class="truncate">{row.value}</span>
+				<div class="talk">
+					<h2 id="contact-title" class="h2">{$t.contact.title}</h2>
+					<p class="lead">{$t.contact.lead}</p>
+					<div class="email">
+						<a href="mailto:{contact.email}"><span class="link-quiet">{contact.email}</span></a>
+						<button type="button" class="btn primary copy" onclick={copyEmail}>
+							<!-- Both labels share one cell, so the button never changes width. -->
+							<span class:out={status !== 'idle'}>{$t.contact.copy}</span>
+							<span class="done" class:out={status === 'idle'} aria-hidden="true">
+								{message || $t.contact.copied}
+								{#if status !== 'failed'}
+									<svg viewBox="0 0 28 28"><path d="m4 15 7 7L24 7" pathLength="1" /></svg>
+								{/if}
 							</span>
-							<span class="shrink-0 text-xs text-band-muted">{row.label}</span>
-						</a>
-						{#if row.copy}
-							<button
-								type="button"
-								onclick={() => copy(row.copy, row.key)}
-								aria-label="{$t.contact.copy}: {row.label}"
-								title="{$t.contact.copy}: {row.label}"
-								class="grid w-12 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/6 transition-colors hover:bg-white/12"
-							>
-								<Icon name={copied === row.key ? 'check' : 'copy'} size={16} />
-							</button>
-						{/if}
-					</li>
-				{/each}
-			</ul>
-			<p class="sr-only" aria-live="polite">{copied ? $t.contact.copied : ''}</p>
+						</button>
+						<span class="sr-only" role="status">{message}</span>
+					</div>
+				</div>
+
+				<div class="ways">
+					<Destination
+						href={contact.whatsapp}
+						dir="up-right"
+						title={$t.contact.whatsapp}
+						note={contact.phone}
+						external
+					/>
+					<Destination
+						href={contact.linkedin}
+						dir="up-right"
+						title={$t.contact.linkedin}
+						note="in/vmsfigueredo"
+						external
+					/>
+					<Destination
+						href={encodeURI(contact.resume[$locale])}
+						dir="down"
+						title={$t.contact.resume}
+						note={$t.contact.resumeNote}
+						external
+					/>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>
+
+<style>
+	section {
+		padding-block: var(--section) 0;
+	}
+	.inner {
+		display: grid;
+		overflow: hidden;
+	}
+	.photo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 20%;
+	}
+	.photo {
+		aspect-ratio: 5 / 4;
+	}
+	.talk {
+		display: grid;
+		align-content: center;
+		gap: var(--space-4);
+		padding: clamp(1.25rem, 4vw, 3.5rem);
+		border-block: var(--border) solid var(--on-tone);
+	}
+	.talk .lead {
+		max-width: 32rem;
+		color: var(--tone-muted);
+	}
+	.email {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-4) var(--space-5);
+		margin-top: var(--space-3);
+	}
+	.email a {
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-size: clamp(1.375rem, 0.9rem + 2vw, 2.25rem);
+		font-weight: var(--weight-bold);
+		letter-spacing: var(--tracking-heading);
+		line-height: 1.2;
+	}
+	.copy {
+		display: inline-grid;
+		overflow: hidden;
+	}
+	.copy > span {
+		grid-area: 1 / 1;
+		transition:
+			translate var(--dur-ui) var(--ease-out),
+			opacity var(--dur-hover) ease-out;
+	}
+	.copy .out {
+		opacity: 0;
+		translate: 0 -100%;
+	}
+	.copy .done.out {
+		translate: 0 100%;
+	}
+	.done {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+	}
+	.done svg {
+		width: 1.125rem;
+		height: 1.125rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3.5;
+		stroke-dasharray: 1;
+		stroke-dashoffset: 0;
+		transition: stroke-dashoffset var(--dur-layout) var(--ease-out) 80ms;
+	}
+	.done.out svg {
+		stroke-dashoffset: 1;
+	}
+	@media (min-width: 44rem) {
+		.inner {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		}
+		.ways {
+			grid-column: 1 / -1;
+		}
+		.photo {
+			aspect-ratio: auto;
+			border-bottom: var(--border) solid var(--on-tone);
+			border-right: var(--border) solid var(--on-tone);
+			/* The text decides the height; the photo fills it. */
+			position: relative;
+		}
+		.photo img {
+			position: absolute;
+			inset: 0;
+		}
+		.talk {
+			border-top: 0;
+		}
+	}
+	@media (min-width: 62rem) {
+		.photo {
+			grid-row: 1 / 3;
+			border-bottom: 0;
+		}
+		.ways {
+			grid-column: auto;
+		}
+	}
+	@media (min-width: 76rem) {
+		.ways {
+			display: grid;
+			grid-template-columns: repeat(3, auto);
+		}
+		.ways > :global(.dest + .dest) {
+			border-top: 0;
+			border-left: var(--border) solid var(--on-tone);
+		}
+	}
+</style>

@@ -18,6 +18,16 @@ export const home = {
 	coords: [-47.88, -15.79]
 };
 
+/**
+ * Teams worked with remotely from Brasília, nearest first, as on a distance sign.
+ * @type {Array<{ team: string, city: string, coords: [number, number] }>}
+ */
+export const teams = [
+	{ team: 'Rehagro', city: 'Belo Horizonte', coords: [-43.94, -19.92] },
+	{ team: 'Join Tecnologia', city: 'Porto Alegre', coords: [-51.23, -30.03] },
+	{ team: 'Simply PHP', city: 'Montreal', coords: [-73.57, 45.5] }
+];
+
 /** @type {Country[]} */
 export const countries = [
 	{
@@ -43,13 +53,13 @@ export const countries = [
 		code: 'UY',
 		continent: 'SA',
 		name: { en: 'Uruguay', pt: 'Uruguai' },
-		places: [{ name: { en: 'Montevideo', pt: 'Montevidéu' }, coords: [-56.16, -34.9] }]
+		places: [{ name: { en: 'Rivera', pt: 'Rivera' }, coords: [-55.55, -30.91] }]
 	},
 	{
 		code: 'MX',
 		continent: 'NA',
 		name: { en: 'Mexico', pt: 'México' },
-		places: [{ name: { en: 'Mexico', pt: 'México' }, coords: [-99.13, 19.43] }]
+		places: [{ name: { en: 'Cancun', pt: 'Cancún' }, coords: [-86.85, 21.16] }]
 	},
 	{
 		code: 'US',
@@ -116,6 +126,21 @@ export function arcPath(from, to) {
 	const cy = round(Math.max(1, Math.min(a.y, b.y) - length * 0.25));
 
 	return `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`;
+}
+
+/**
+ * Great-circle distance in kilometres (haversine), rounded to the nearest ten.
+ *
+ * @param {[number, number]} from
+ * @param {[number, number]} to
+ */
+export function distanceKm([lonA, latA], [lonB, latB]) {
+	const rad = Math.PI / 180;
+	const h =
+		Math.sin(((latB - latA) * rad) / 2) ** 2 +
+		Math.cos(latA * rad) * Math.cos(latB * rad) * Math.sin(((lonB - lonA) * rad) / 2) ** 2;
+
+	return Math.round((2 * 6371 * Math.asin(Math.sqrt(h))) / 10) * 10;
 }
 
 /** @param {Array<{ code: string, continent: string }>} [list] */

@@ -1,147 +1,151 @@
 <script>
-	import { t } from '$lib/i18n/index.js';
-	import { btnGhost, btnMd, btnPrimary } from '$lib/ui.js';
-	import Icon from './Icon.svelte';
+	import { signProjects } from '$lib/data.js';
+	import { t, locale } from '$lib/i18n/index.js';
+	import Arrow from './Arrow.svelte';
+	import Destination from './Destination.svelte';
 </script>
 
-<section id="top" class="overflow-hidden">
-	<div
-		class="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-10 pb-16 md:grid-cols-[1.15fr_0.85fr] md:gap-14 md:pt-20 md:pb-20"
-	>
-		<div>
-			<p
-				class="inline-flex items-center gap-2 rounded-full border border-accent-ring bg-accent-soft px-3 py-1.5 text-[13px] font-semibold text-accent"
-			>
-				<span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
-				{$t.hero.eyebrow}
-			</p>
+<section class="wrap hero" aria-labelledby="hero-title">
+	<h1 id="hero-title">
+		{#each $t.hero.title as line, index (index)}
+			<!-- The trailing space keeps the two lines apart for screen readers and copy. -->
+			<span class="line"><span style="--i: {index}">{line}{' '}</span></span>
+		{/each}
+	</h1>
 
-			<h1
-				class="mt-5 text-[40px] leading-[1.08] font-extrabold tracking-[-0.03em] text-fg sm:text-5xl lg:text-[54px]"
-			>
-				{$t.hero.hello}<br />
-				{$t.hero.titleStart}
-				<span class="text-accent">{$t.hero.titleAccent}</span>
-			</h1>
-
-			<p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">{$t.hero.lead}</p>
-
-			<div class="mt-8 flex flex-wrap gap-3">
-				<a href="#projects" class="{btnPrimary} {btnMd}">
-					{$t.hero.ctaProjects}
-					<Icon name="arrow-right" size={16} />
-				</a>
-				<a href="#contact" class="{btnGhost} {btnMd}">{$t.hero.ctaContact}</a>
-			</div>
-
-			<dl class="mt-10 flex flex-wrap gap-x-8 gap-y-5 border-t border-border pt-7">
-				{#each $t.hero.trust as item (item.label)}
-					<div class="flex flex-col-reverse">
-						<dt class="text-[13px] text-muted-2">{item.label}</dt>
-						<dd class="text-[22px] leading-tight font-bold tracking-tight text-fg">{item.value}</dd>
-					</div>
-				{/each}
-			</dl>
+	<div class="intro">
+		<p class="lead">{$t.hero.lead}</p>
+		<p class="stack">{$t.hero.stack}</p>
+		<div class="ctas">
+			<a class="btn primary" href="#contact">{$t.hero.ctaContact}<Arrow /></a>
+			<a class="btn" href="#projects">{$t.hero.ctaProjects}<Arrow dir="down" /></a>
 		</div>
-
-		<div class="mx-auto w-full max-w-sm md:max-w-none">
-			<div class="relative">
-				<figure
-					class="overflow-hidden rounded-3xl border border-border bg-surface shadow-photo"
-					aria-label={$t.hero.codeAlt}
-				>
-					<div class="flex items-center gap-2 border-b border-border bg-bg-alt px-4 py-3">
-						<span class="h-3 w-3 rounded-full bg-[#f87171]" aria-hidden="true"></span>
-						<span class="h-3 w-3 rounded-full bg-[#fbbf24]" aria-hidden="true"></span>
-						<span class="h-3 w-3 rounded-full bg-[#34d399]" aria-hidden="true"></span>
-						<span class="ml-2 font-mono text-xs text-muted-2">Vitor.php</span>
-					</div>
-					<pre
-						class="overflow-x-auto px-5 pt-5 pb-20 font-mono text-[11.5px] leading-[1.75] text-fg sm:text-[13px]"
-						aria-hidden="true"><code
-							><span class="k">final class</span> <span class="t">Vitor</span> <span class="k">extends</span> <span class="t">Engineer</span>
-{'{'}
-    <span class="k">public string</span> <span class="v">$role</span> = <span class="s">'Tech Lead'</span>;
-    <span class="k">public int</span> <span class="v">$years</span> = <span class="n">9</span>;
-
-    <span class="k">public array</span> <span class="v">$stack</span> = [
-        <span class="s">'Laravel'</span>, <span class="s">'SvelteKit'</span>,
-        <span class="s">'React'</span>, <span class="s">'.NET'</span>,
-    ];
-
-    <span class="k">public function</span> <span class="f">ship</span>(<span class="t">Problem</span> <span class="v">$p</span>): <span class="t">System</span>
-    {'{'}
-        <span class="k">return</span> <span class="v">$this</span>-&gt;<span class="f">design</span>(<span class="v">$p</span>)
-            -&gt;<span class="f">build</span>()
-            -&gt;<span class="f">deploy</span>();
-    {'}'}
-{'}'}</code
-						></pre>
-				</figure>
-				<div
-					class="absolute bottom-5 -left-3 flex items-center gap-3 rounded-2xl border border-border bg-surface/95 px-4 py-3 shadow-card backdrop-blur sm:-left-7"
-				>
-					<span
-						class="grid h-9 w-9 place-items-center rounded-xl bg-accent-soft text-sm font-bold text-accent"
-						aria-hidden="true">JT</span
-					>
-					<span class="leading-tight">
-						<small class="block text-[11px] font-medium tracking-wide text-muted-2 uppercase">
-							{$t.hero.nowLabel}
-						</small>
-						<b class="text-sm font-semibold text-fg">{$t.hero.nowRole}</b>
-					</span>
-				</div>
-			</div>
-			<a
-				href="/troco"
-				class="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface px-5 py-4 transition-colors hover:border-accent-ring hover:bg-accent-soft"
-			>
-				<span class="leading-tight">
-					<small class="block text-[13px] text-muted">{$t.hero.buildingLabel}</small>
-					<b class="text-base font-semibold text-fg">
-						Troco <span class="font-normal text-muted-2">· {$t.hero.buildingNote}</span>
-					</b>
-				</span>
-				<span class="text-accent transition-transform group-hover:translate-x-1">
-					<Icon name="arrow-right" size={18} />
-				</span>
-			</a>
-		</div>
+		<p class="small timezone">{$t.hero.timezone}</p>
 	</div>
+
+	<nav class="signs" aria-label={$t.hero.signLabel}>
+		<div class="plate on-sign">
+			<div class="inner">
+				{#each signProjects as project, index (project.id)}
+					<Destination
+						href="#p-{project.id}"
+						dir={index === 0 ? 'up' : 'right'}
+						title={(project.sign?.name ?? project.name)[$locale]}
+						note={project.sign?.note[$locale]}
+						value={project.stat.value[$locale]}
+						valueNote={project.sign?.label[$locale]}
+					/>
+				{/each}
+			</div>
+		</div>
+		<div class="plate on-route">
+			<div class="inner">
+				<Destination href="#p-troco" dir="up-right" title="Troco" note={$t.hero.trocoNote} />
+			</div>
+		</div>
+	</nav>
 </section>
 
 <style>
-	pre .k {
-		color: var(--color-accent);
-		font-weight: 600;
+	.hero {
+		display: grid;
+		gap: clamp(1.75rem, 4vw, 3rem) var(--gap);
+		padding-block: clamp(1.5rem, 3.5vw, 3.5rem) var(--section);
 	}
-	pre .t {
-		color: var(--color-fg);
-		font-weight: 600;
+	h1 {
+		font-size: var(--text-display);
+		font-weight: var(--weight-bold);
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-display);
+		/* Optical: the I's side bearing would sit inside the text edge. */
+		margin-left: -0.05em;
 	}
-	pre .v {
-		color: #c2410c;
+	/* The Portuguese headline is eight characters longer. */
+	:global(:lang(pt)) h1 {
+		font-size: calc(var(--text-display) * 0.68);
 	}
-	pre .s {
-		color: #15803d;
+	.line {
+		display: block;
+		overflow: hidden;
+		/* Room for descenders inside the mask. */
+		padding-bottom: 0.16em;
+		margin-bottom: -0.16em;
+		white-space: nowrap;
 	}
-	pre .n {
-		color: #a21caf;
+	.line > span {
+		display: block;
+		padding-left: 0.05em;
 	}
-	pre .f {
-		color: #7c3aed;
+	.intro {
+		display: grid;
+		align-content: start;
+		gap: var(--space-5);
+		max-width: 36rem;
 	}
-	:global(.dark) pre .v {
-		color: #fdba74;
+	.stack {
+		font-weight: var(--weight-bold);
+		text-wrap: balance;
 	}
-	:global(.dark) pre .s {
-		color: #86efac;
+	.ctas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
 	}
-	:global(.dark) pre .n {
-		color: #f0abfc;
+	@media (max-width: 30rem) {
+		.ctas {
+			gap: var(--space-2);
+		}
+		.ctas .btn {
+			flex: 1 1 auto;
+			gap: var(--space-2);
+			padding-inline: var(--space-3);
+		}
 	}
-	:global(.dark) pre .f {
-		color: #c4b5fd;
+	.timezone {
+		max-width: 24rem;
+		color: var(--color-muted);
+	}
+	.signs {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	/* One entrance: the headline rises, then the sign is lowered into place. */
+	@media (prefers-reduced-motion: no-preference) {
+		.line > span {
+			animation: line-up var(--dur-hero) var(--ease-out) calc(var(--i) * var(--stagger)) backwards;
+		}
+		.signs .plate {
+			animation: sign-down var(--dur-reveal) var(--ease-out) 160ms backwards;
+		}
+		.signs .on-route {
+			animation-delay: 300ms;
+		}
+	}
+	@keyframes line-up {
+		from {
+			transform: translateY(105%);
+		}
+	}
+	@keyframes sign-down {
+		from {
+			clip-path: inset(0 0 100% 0 round 10px);
+			translate: 0 -0.75rem;
+		}
+		to {
+			clip-path: inset(0 0 0 0 round 10px);
+		}
+	}
+
+	@media (min-width: 62rem) {
+		.hero {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		}
+		h1 {
+			grid-column: 1 / -1;
+		}
+		.intro {
+			padding-right: var(--space-5);
+		}
 	}
 </style>

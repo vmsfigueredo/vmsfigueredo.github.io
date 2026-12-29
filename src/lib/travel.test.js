@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { MAP, arcPath, countries, home, mapPlaces, project, travelStats } from './travel.js';
+import { MAP, arcPath, countries, distanceKm, home, mapPlaces, project, teams, travelStats } from './travel.js';
 
 test('projects coordinates into the map viewBox', () => {
 	assert.deepEqual(project([-180, MAP.north]), { x: 0, y: 0 });
@@ -36,4 +36,13 @@ test('lists every visited place except the home base, each tagged with its count
 	assert.ok(places.every((place) => place.countryName.en && place.countryName.pt));
 	assert.ok(!places.some((place) => place.coords[0] === home.coords[0] && place.coords[1] === home.coords[1]));
 	assert.ok(countries.some((country) => country.code === home.country));
+});
+
+test('measures great-circle distances, with teams listed nearest first', () => {
+	assert.equal(distanceKm(home.coords, home.coords), 0);
+	// Brasília to Montreal is about 7,300 km.
+	assert.ok(Math.abs(distanceKm(home.coords, [-73.57, 45.5]) - 7300) < 50);
+
+	const distances = teams.map((team) => distanceKm(home.coords, team.coords));
+	assert.deepEqual(distances, [...distances].sort((a, b) => a - b));
 });

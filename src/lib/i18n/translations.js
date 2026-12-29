@@ -8,111 +8,98 @@ export const translations = {
 		meta: {
 			title: 'Vitor Figueredo — Tech Lead & Senior Full Stack Developer',
 			description:
-				'Tech Lead and Senior Full Stack Developer with nearly 10 years building reliable web systems with Laravel, SvelteKit, React and .NET. Available for remote work.'
+				'Tech Lead and Senior Full Stack Developer with 9+ years building reliable web systems with Laravel, SvelteKit, React and .NET. Available for remote work.'
 		},
 		a11y: {
 			skip: 'Skip to content',
-			menu: 'Open menu',
-			closeMenu: 'Close menu',
 			primaryNav: 'Main navigation'
 		},
 		nav: {
-			about: 'About',
+			about: 'Approach',
 			projects: 'Projects',
 			experience: 'Experience',
-			blog: 'Blog',
+			blog: 'Writing',
 			contact: 'Contact',
-			resume: 'Download resume',
-			resumeShort: 'Resume'
+			menu: 'Menu',
+			close: 'Close',
+			resume: 'Résumé'
 		},
 		theme: { toggle: 'Change theme', system: 'System', light: 'Light', dark: 'Dark' },
 		lang: { toggle: 'Mudar para português' },
 		hero: {
-			eyebrow: 'Tech Lead · Senior Full Stack Developer',
-			hello: "Hi, I'm Vitor.",
-			titleStart: 'I build systems',
-			titleAccent: 'companies trust.',
-			lead: "For almost 10 years I've turned business needs into software that works at scale. Today I lead the engineering team of one of Latin America's largest public-sector oversight platforms.",
-			ctaProjects: 'See projects',
+			title: ['I build systems', 'companies trust.'],
+			lead: "Tech Lead in Brasília, 9+ years building. I lead the team behind one of Latin America’s largest public-sector oversight platforms and created a school system signed by 8+ schools.",
+			stack: 'Laravel, SvelteKit and React. Open to remote work.',
 			ctaContact: 'Get in touch',
-			trust: [
-				{ value: '9+', label: 'years of experience' },
-				{ value: '2×', label: 'promoted to Tech Lead' },
-				{ value: 'PT · EN', label: 'Portuguese and English' }
-			],
-			codeAlt: 'Code snippet describing Vitor as a Tech Lead working with Laravel, SvelteKit, React and .NET',
-			nowLabel: 'Currently',
-			nowRole: 'Tech Lead at Join Tecnologia',
-			buildingLabel: "What I'm building now?",
-			buildingNote: 'my side project'
+			ctaProjects: 'See the work',
+			timezone: 'Brasília (UTC−3), overlapping US and European working hours.',
+			signLabel: 'Featured projects',
+			trocoNote: 'My own app · now on the App Store'
 		},
 		services: {
-			kicker: 'How I help',
-			title: 'From business problem to system in production.',
+			title: 'How I work with your team.',
 			lead: 'I work between the people who decide and the people who build: I understand the goal, design the solution and lead the delivery.',
 			items: [
 				{
-					icon: 'users',
-					title: 'Technical leadership',
+					title: 'Lead the team',
 					text: 'I coordinate developers, review code and align scope, deadlines and expectations with decision makers.'
 				},
 				{
-					icon: 'monitor',
-					title: 'End-to-end systems',
+					title: 'Build end to end',
 					text: 'From database to screen: web and mobile applications ready for production, with automated tests.'
 				},
 				{
-					icon: 'layers',
-					title: 'Architecture and integrations',
-					text: 'I design how the system is organized and connect what already exists: legacy systems, APIs and external services.'
+					title: 'Connect what exists',
+					text: 'I design how the system is organized and connect legacy systems, APIs and external services.'
 				}
 			]
 		},
 		projects: {
-			kicker: 'Featured projects',
-			title: 'Products I built from scratch.',
-			lead: 'Plain-language summaries up front. Technical details are one click away for those who want them.',
-			details: 'Technical details',
-			stackLabel: 'Main technologies'
+			title: 'Built and shipped.',
+			lead: 'Plain language first. Open the details for the engineering.',
+			details: 'Engineering details',
+			stackLabel: 'Technologies',
+			article: 'Read how it was built',
+			race: {
+				title: 'The same search, in real time',
+				before: 'MySQL, before',
+				after: 'Elasticsearch, now',
+				beforeTime: '6 s',
+				afterTime: '300 ms',
+				replay: 'Run it again'
+			},
+			sigebraCaption: 'Student learning area: path, progress and next challenge',
+			sigebraAlt:
+				'Sigebra student home with level, weekly streak, next challenge and learning path (screen in Portuguese)',
+			troco: {
+				label: 'On the App Store',
+				text: 'My own personal finance app. Budgets, transactions and wallet, with import from a screenshot.',
+				store: 'Download for iPhone',
+				shotsLabel: 'Troco screens',
+				shots: ['Summary', 'Transactions', 'Wallet']
+			}
 		},
 		experience: {
-			kicker: 'Experience',
-			title: "Where I've worked.",
-			current: 'current',
+			title: 'The road so far.',
 			linkedin: 'Full history on LinkedIn',
-			eduKicker: 'Education',
-			eduTitle: 'Always learning.',
-			langTitle: 'Languages',
-			certificate: 'certificate'
+			eduTitle: 'Education',
+			langTitle: 'Languages'
 		},
-		languages: [
-			{ name: 'Portuguese', level: 'Native' },
-			{
-				name: 'English',
-				level: 'Upper intermediate (CEFR B2)',
-				cert: 'https://certs.duolingo.com/u6fsdz9rljb1fxwq'
-			}
-		],
+		languages: ['Portuguese', 'English'],
 		travel: {
-			kicker: 'Beyond the code',
-			title: 'Quality delivered remotely, wherever I am.',
-			lead: 'Travelling is my favourite hobby. Every new place teaches me to communicate across people and cultures, and I bring that to remote work with teams in Brazil and abroad.',
-			countries: 'countries visited',
-			continents: 'continents',
-			remoteValue: '100%',
-			remote: 'remote since 2022',
-			home: 'home base',
-			mapLabel: 'World map with trips from Brasília to {list}'
+			title: 'Remote since 2022.',
+			lead: 'Working from Brasília with teams in Brazil and abroad.',
+			signLabel: 'Distance from Brasília to the teams I have worked with',
+			hobby:
+				'Off the clock I travel: {countries} countries on {continents} continents so far. Every new place teaches me to communicate across people and cultures, and I bring that to work.'
 		},
 		writing: {
-			kicker: 'Blog',
-			title: 'I write about what I learn at work.',
-			lead: 'Architecture, technical leadership and product decisions, in English and Portuguese.',
-			all: 'See all articles'
+			title: 'Notes from the work.',
+			lead: 'Architecture, leadership and product, in English and Portuguese.',
+			all: 'All articles'
 		},
 		blog: {
 			metaTitle: 'Blog — Vitor Figueredo',
-			kicker: 'Blog',
 			title: 'Notes from someone who builds and leads.',
 			lead: 'Architecture, technical leadership and product decisions. Straight to the point, based on real projects.',
 			search: 'Search articles',
@@ -138,21 +125,24 @@ export const translations = {
 			contact: 'Get in touch'
 		},
 		contact: {
-			kicker: 'Contact',
-			title: "Let's talk?",
-			lead: 'New project, job opportunity, consulting or just an idea. Email or WhatsApp is the quickest way to reach me.',
-			email: 'Email',
+			title: 'Where to next?',
+			lead: 'A new project, a role, consulting or just an idea. Email or WhatsApp is quickest.',
 			whatsapp: 'WhatsApp',
 			linkedin: 'LinkedIn',
-			copy: 'Copy',
-			copied: 'Copied to clipboard'
+			resume: 'Résumé',
+			resumeNote: 'PDF, one page',
+			copy: 'Copy email',
+			copied: 'Copied',
+			copyFailed: 'Select and copy it above'
 		},
 		errors: {
-			notFound: 'Page not found',
-			generic: 'Something went wrong',
-			lead: 'The link may be broken or the page may have moved.',
-			home: 'Back to home',
-			blog: 'Go to the blog'
+			notFound: 'This road does not exist.',
+			generic: 'Something went wrong.',
+			lead: 'The page may have moved, or the address has a typo.',
+			home: 'Home',
+			homeNote: 'Projects, experience and contact',
+			blog: 'Writing',
+			blogNote: 'Architecture, leadership and product'
 		},
 		footer: { location: 'Brasília, Brazil · Available for remote work' }
 	},
@@ -161,111 +151,98 @@ export const translations = {
 		meta: {
 			title: 'Vitor Figueredo — Tech Lead e Desenvolvedor Full Stack Sênior',
 			description:
-				'Tech Lead e Desenvolvedor Full Stack Sênior com quase 10 anos construindo sistemas web confiáveis com Laravel, SvelteKit, React e .NET. Disponível para trabalho remoto.'
+				'Tech Lead e Desenvolvedor Full Stack Sênior com mais de 9 anos construindo sistemas web confiáveis com Laravel, SvelteKit, React e .NET. Disponível para trabalho remoto.'
 		},
 		a11y: {
 			skip: 'Pular para o conteúdo',
-			menu: 'Abrir menu',
-			closeMenu: 'Fechar menu',
 			primaryNav: 'Navegação principal'
 		},
 		nav: {
-			about: 'Sobre',
+			about: 'Como trabalho',
 			projects: 'Projetos',
 			experience: 'Experiência',
-			blog: 'Blog',
+			blog: 'Artigos',
 			contact: 'Contato',
-			resume: 'Baixar currículo',
-			resumeShort: 'Currículo'
+			menu: 'Menu',
+			close: 'Fechar',
+			resume: 'Currículo'
 		},
 		theme: { toggle: 'Mudar tema', system: 'Sistema', light: 'Claro', dark: 'Escuro' },
 		lang: { toggle: 'Switch to English' },
 		hero: {
-			eyebrow: 'Tech Lead · Desenvolvedor Full Stack Sênior',
-			hello: 'Olá, eu sou o Vitor.',
-			titleStart: 'Construo sistemas',
-			titleAccent: 'que empresas confiam.',
-			lead: 'Há quase 10 anos transformo necessidades de negócio em software que funciona em escala. Hoje lidero o time técnico de uma das maiores plataformas de fiscalização pública da América Latina.',
-			ctaProjects: 'Ver projetos',
+			title: ['Construo sistemas', 'em que empresas confiam.'],
+			lead: 'Tech Lead em Brasília, há mais de 9 anos construindo software. Lidero o time de uma das maiores plataformas de fiscalização pública da América Latina e criei um sistema contratado por 8+ escolas.',
+			stack: 'Laravel, SvelteKit e React. Disponível para trabalho remoto.',
 			ctaContact: 'Fale comigo',
-			trust: [
-				{ value: '9+', label: 'anos de experiência' },
-				{ value: '2×', label: 'promovido a Tech Lead' },
-				{ value: 'PT · EN', label: 'português e inglês' }
-			],
-			codeAlt: 'Trecho de código descrevendo o Vitor como Tech Lead que trabalha com Laravel, SvelteKit, React e .NET',
-			nowLabel: 'Atualmente',
-			nowRole: 'Tech Lead na Join Tecnologia',
-			buildingLabel: 'O que estou construindo agora?',
-			buildingNote: 'meu projeto pessoal'
+			ctaProjects: 'Ver projetos',
+			timezone: 'Brasília (UTC−3), com horário em comum com EUA e Europa.',
+			signLabel: 'Projetos em destaque',
+			trocoNote: 'Meu próprio app · já na App Store'
 		},
 		services: {
-			kicker: 'Como eu ajudo',
-			title: 'Do problema de negócio ao sistema no ar.',
-			lead: 'Trabalho na ponte entre quem decide e quem programa: entendo o objetivo, desenho a solução e lidero a entrega.',
+			title: 'Como eu trabalho com o seu time.',
+			lead: 'Fico entre quem decide e quem programa: entendo o objetivo, desenho a solução e lidero a entrega.',
 			items: [
 				{
-					icon: 'users',
-					title: 'Liderança técnica',
+					title: 'Lidero o time',
 					text: 'Coordeno desenvolvedores, reviso código e alinho escopo, prazos e expectativas com quem toma as decisões.'
 				},
 				{
-					icon: 'monitor',
-					title: 'Sistemas completos',
+					title: 'Construo de ponta a ponta',
 					text: 'Do banco de dados à tela: aplicações web e mobile prontas para produção, com testes automatizados.'
 				},
 				{
-					icon: 'layers',
-					title: 'Arquitetura e integrações',
-					text: 'Desenho como o sistema se organiza e conecto o que já existe: sistemas legados, APIs e serviços externos.'
+					title: 'Conecto o que já existe',
+					text: 'Desenho como o sistema se organiza e ligo sistemas legados, APIs e serviços externos.'
 				}
 			]
 		},
 		projects: {
-			kicker: 'Projetos em destaque',
-			title: 'Produtos que eu construí do zero.',
-			lead: 'Resumo em linguagem simples primeiro. Os detalhes técnicos ficam a um clique, para quem quiser ver.',
-			details: 'Detalhes técnicos',
-			stackLabel: 'Principais tecnologias'
+			title: 'Construído e no ar.',
+			lead: 'Primeiro em linguagem simples. A engenharia fica nos detalhes.',
+			details: 'Detalhes de engenharia',
+			stackLabel: 'Tecnologias',
+			article: 'Leia como foi feito',
+			race: {
+				title: 'A mesma busca, em tempo real',
+				before: 'MySQL, antes',
+				after: 'Elasticsearch, hoje',
+				beforeTime: '6 s',
+				afterTime: '300 ms',
+				replay: 'Rodar de novo'
+			},
+			sigebraCaption: 'Área do aluno: trilha, progresso e próximo desafio',
+			sigebraAlt:
+				'Página inicial do aluno no Sigebra, com nível, sequência semanal, próximo desafio e trilha de estudo',
+			troco: {
+				label: 'Na App Store',
+				text: 'Meu app de finanças pessoais. Orçamentos, transações e carteira, com importação a partir de um print.',
+				store: 'Baixar para iPhone',
+				shotsLabel: 'Telas do Troco',
+				shots: ['Resumo', 'Transações', 'Carteira']
+			}
 		},
 		experience: {
-			kicker: 'Experiência',
-			title: 'Onde eu trabalhei.',
-			current: 'atual',
+			title: 'A estrada até aqui.',
 			linkedin: 'Histórico completo no LinkedIn',
-			eduKicker: 'Formação',
-			eduTitle: 'Sempre estudando.',
-			langTitle: 'Idiomas',
-			certificate: 'certificado'
+			eduTitle: 'Formação',
+			langTitle: 'Idiomas'
 		},
-		languages: [
-			{ name: 'Português', level: 'Nativo' },
-			{
-				name: 'Inglês',
-				level: 'Intermediário superior (CEFR B2)',
-				cert: 'https://certs.duolingo.com/u6fsdz9rljb1fxwq'
-			}
-		],
+		languages: ['Português', 'Inglês'],
 		travel: {
-			kicker: 'Fora do código',
-			title: 'Qualidade entregue remotamente, de onde eu estiver.',
-			lead: 'Viajar é meu hobby favorito. Cada lugar novo me ensina a me comunicar com pessoas e culturas diferentes, e levo isso para o trabalho remoto com times do Brasil e do exterior.',
-			countries: 'países visitados',
-			continents: 'continentes',
-			remoteValue: '100%',
-			remote: 'remoto desde 2022',
-			home: 'base',
-			mapLabel: 'Mapa-múndi com viagens de Brasília para {list}'
+			title: 'Remoto desde 2022.',
+			lead: 'Trabalho de Brasília com times do Brasil e do exterior.',
+			signLabel: 'Distância de Brasília até os times com quem trabalhei',
+			hobby:
+				'Fora do expediente, viajo: {countries} países em {continents} continentes até agora. Cada lugar novo me ensina a me comunicar com pessoas e culturas diferentes, e levo isso para o trabalho.'
 		},
 		writing: {
-			kicker: 'Blog',
-			title: 'Escrevo sobre o que aprendo no trabalho.',
-			lead: 'Arquitetura, liderança técnica e decisões de produto, em português e inglês.',
-			all: 'Ver todos os artigos'
+			title: 'Notas do trabalho.',
+			lead: 'Arquitetura, liderança e produto, em português e inglês.',
+			all: 'Todos os artigos'
 		},
 		blog: {
 			metaTitle: 'Blog — Vitor Figueredo',
-			kicker: 'Blog',
 			title: 'Notas de quem constrói e lidera.',
 			lead: 'Arquitetura, liderança técnica e decisões de produto. Texto direto, baseado em projetos reais.',
 			search: 'Buscar artigos',
@@ -291,21 +268,24 @@ export const translations = {
 			contact: 'Fale comigo'
 		},
 		contact: {
-			kicker: 'Contato',
-			title: 'Vamos conversar?',
-			lead: 'Projeto novo, vaga, consultoria ou só uma ideia. E-mail ou WhatsApp é o jeito mais rápido de falar comigo.',
-			email: 'E-mail',
+			title: 'Qual o próximo destino?',
+			lead: 'Projeto novo, vaga, consultoria ou só uma ideia. E‑mail ou WhatsApp é o jeito mais rápido.',
 			whatsapp: 'WhatsApp',
 			linkedin: 'LinkedIn',
-			copy: 'Copiar',
-			copied: 'Copiado para a área de transferência'
+			resume: 'Currículo',
+			resumeNote: 'PDF, uma página',
+			copy: 'Copiar e-mail',
+			copied: 'Copiado',
+			copyFailed: 'Selecione e copie acima'
 		},
 		errors: {
-			notFound: 'Página não encontrada',
-			generic: 'Algo deu errado',
-			lead: 'O link pode estar quebrado ou a página mudou de lugar.',
-			home: 'Voltar ao início',
-			blog: 'Ir para o blog'
+			notFound: 'Esta estrada não existe.',
+			generic: 'Algo deu errado.',
+			lead: 'A página pode ter mudado de lugar, ou o endereço tem um erro.',
+			home: 'Início',
+			homeNote: 'Projetos, experiência e contato',
+			blog: 'Artigos',
+			blogNote: 'Arquitetura, liderança e produto'
 		},
 		footer: { location: 'Brasília, Brasil · Disponível para trabalho remoto' }
 	}

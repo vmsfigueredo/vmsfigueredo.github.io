@@ -1,8 +1,9 @@
 <script>
 	import { dev } from '$app/environment';
 	import { onMount } from 'svelte';
+	import { TROCO_STORE_URL } from '$lib/data.js';
 	import { copy, currencies, languages } from './content.js';
-	import { experience, importFeature, productViews, TESTFLIGHT_URL } from './experience.js';
+	import { experience, importFeature, productViews } from './experience.js';
 	import Icon from './Icon.svelte';
 	import { inView, watchVisible } from './motion.js';
 	import './troco.css';
@@ -24,7 +25,7 @@
 			features: 'string',
 			currencies: 'string',
 			privacy: 'string',
-			beta: 'string',
+			download: 'string',
 			languageLabel: 'string'
 		},
 		hero: {
@@ -32,7 +33,7 @@
 			title: 'string',
 			description: 'string',
 			appStoreStatus: 'string',
-			beta: 'string'
+			download: 'string'
 		},
 		currencies: {
 			eyebrow: 'string',
@@ -85,7 +86,7 @@
 			],
 			formats: 'string',
 			note: 'string',
-			next: { status: 'string', title: 'string', description: 'string' }
+			screenshot: { title: 'string', description: 'string' }
 		},
 		privacy: {
 			eyebrow: 'string',
@@ -106,12 +107,11 @@
 			items: ['string', 'string', 'string', 'string'],
 			note: 'string'
 		},
-		cta: { join: 'string', hint: 'string' },
 		finalCta: {
 			title: 'string',
 			description: 'string',
 			appStoreStatus: 'string',
-			beta: 'string'
+			download: 'string'
 		},
 		footer: { privacy: 'string', eula: 'string', support: 'string', rights: 'string' },
 		screenshotAlt: {
@@ -121,8 +121,7 @@
 			transactions: 'string',
 			planning: 'string',
 			wallet: 'string'
-		},
-		mail: { subject: 'string', body: 'string' }
+		}
 	};
 	const ogLocales = { pt: 'pt_BR', en: 'en_US', es: 'es_ES' };
 
@@ -201,13 +200,7 @@
 	let productCopy = $derived(pageCopy[/** @type {ProductKey} */ (activeProduct.key)]);
 	let activeCurrency = $derived(currencies[selectedCurrency]);
 	let importSoon = $derived(importFeature.status === 'soon');
-	let betaMailto = $derived(
-		`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(pageCopy.mail.subject)}&body=${encodeURIComponent(pageCopy.mail.body)}`
-	);
-	let betaHref = $derived(TESTFLIGHT_URL || betaMailto);
-	let betaExternal = $derived(TESTFLIGHT_URL ? { target: '_blank', rel: 'noopener' } : {});
-	/** @param {string} requestLabel */
-	const betaLabel = (requestLabel) => (TESTFLIGHT_URL ? pageCopy.cta.join : requestLabel);
+	let storeUrl = $derived(TROCO_STORE_URL[language]);
 	let jsonLd = $derived(
 		JSON.stringify({
 			'@context': 'https://schema.org',
@@ -215,6 +208,7 @@
 			name: 'Troco',
 			description: pageCopy.meta.description,
 			url: CANONICAL_URL,
+			installUrl: storeUrl,
 			image: OG_IMAGE,
 			operatingSystem: 'iOS',
 			applicationCategory: 'FinanceApplication',
@@ -343,7 +337,7 @@
             <button type="button" class:active={language === locale} aria-pressed={language === locale} onclick={() => selectLanguage(locale)}>{locale.toUpperCase()}</button>
           {/each}
         </div>
-        <a class="button button-dark nav-cta" href={betaHref} {...betaExternal}>{betaLabel(pageCopy.nav.beta)}<Icon name="diagonal" size={16} /></a>
+        <a class="button button-dark nav-cta" href={storeUrl} target="_blank" rel="noopener">{pageCopy.nav.download}<Icon name="diagonal" size={16} /></a>
         <button class="icon-button mobile-toggle" type="button" aria-label={menuOpen ? editorial.close : editorial.menu} aria-expanded={menuOpen} aria-controls="mobile-navigation" onclick={() => menuOpen = !menuOpen}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
       </div>
     </div>
@@ -351,7 +345,7 @@
       <a href="#features" onclick={() => menuOpen = false}>{pageCopy.nav.features}<Icon /></a>
       <a href="#currencies" onclick={() => menuOpen = false}>{pageCopy.nav.currencies}<Icon /></a>
       <a href="#privacy" onclick={() => menuOpen = false}>{pageCopy.nav.privacy}<Icon /></a>
-      <a href={betaHref} {...betaExternal} onclick={() => menuOpen = false}>{betaLabel(pageCopy.nav.beta)}<Icon name="diagonal" /></a>
+      <a href={storeUrl} target="_blank" rel="noopener" onclick={() => menuOpen = false}>{pageCopy.nav.download}<Icon name="diagonal" /></a>
     </nav>
   </header>
 
@@ -361,7 +355,7 @@
       <h1>{editorial.headline[0]}<br /><span>{editorial.headline[1]}</span></h1>
       <p class="hero-description">{editorial.intro}</p>
       <div class="hero-actions">
-        <a class="button button-dark" href={betaHref} {...betaExternal}>{betaLabel(pageCopy.hero.beta)}<Icon name="diagonal" /></a>
+        <a class="button button-dark" href={storeUrl} target="_blank" rel="noopener">{pageCopy.hero.download}<Icon name="diagonal" /></a>
         <a class="text-link" href="#features">{editorial.explore}<Icon name="down" size={17} /></a>
       </div>
       <p class="availability"><Icon name="phone" size={16} />{editorial.platform}<span></span>{pageCopy.hero.appStoreStatus}</p>
@@ -448,12 +442,11 @@
         <p class="section-description">{pageCopy.import.description}</p>
         <ul class="check-list">{#each pageCopy.import.highlights as highlight}<li><Icon name="check" size={17} /><span>{highlight}</span></li>{/each}</ul>
         <p class="import-note">{importSoon ? pageCopy.import.note : pageCopy.import.formats}</p>
-        <div class="import-next">
-          <span class="import-next-icon" aria-hidden="true"><Icon name="camera" size={22} /></span>
+        <div class="import-screenshot">
+          <span class="import-screenshot-icon" aria-hidden="true"><Icon name="camera" size={22} /></span>
           <div>
-            <p class="eyebrow"><span class="soon-badge">{pageCopy.import.next.status}</span></p>
-            <h3>{pageCopy.import.next.title}</h3>
-            <p>{pageCopy.import.next.description}</p>
+            <h3>{pageCopy.import.screenshot.title}</h3>
+            <p>{pageCopy.import.screenshot.description}</p>
           </div>
         </div>
       </div>
@@ -486,7 +479,7 @@
   </section>
 
   <section class="final-cta" use:inView>
-    <div class="shell final-inner enter"><p class="eyebrow">{editorial.footerNote}</p><h2>{editorial.finalTitle[0]}<br /><span>{editorial.finalTitle[1]}</span></h2><div class="final-actions"><a class="button button-dark" href={betaHref} {...betaExternal}>{betaLabel(pageCopy.finalCta.beta)}<Icon name="diagonal" /></a><span>{pageCopy.finalCta.appStoreStatus}</span></div>{#if !TESTFLIGHT_URL}<p class="cta-hint">{pageCopy.cta.hint}</p>{/if}<div class="final-symbol" aria-hidden="true"><Icon name="mark" size={280} /></div></div>
+    <div class="shell final-inner enter"><p class="eyebrow">{editorial.footerNote}</p><h2>{editorial.finalTitle[0]}<br /><span>{editorial.finalTitle[1]}</span></h2><div class="final-actions"><a class="button button-dark" href={storeUrl} target="_blank" rel="noopener">{pageCopy.finalCta.download}<Icon name="diagonal" /></a><span>{pageCopy.finalCta.appStoreStatus}</span></div><div class="final-symbol" aria-hidden="true"><Icon name="mark" size={280} /></div></div>
   </section>
 
   <footer class="troco-footer shell"><div class="footer-top"><a class="wordmark" href="#top" aria-label="Troco"><span class="brand-symbol"><Icon name="mark" size={25} /></span>troco<span class="wordmark-dot">.</span></a><p>{editorial.footerNote}</p><a href="#top" class="back-top" aria-label="Troco"><Icon name="arrow" size={22} /></a></div><div class="footer-bottom"><p>© 2026 Troco. {pageCopy.footer.rights}</p><nav aria-label="Troco"><a href="/troco/privacy.html">{pageCopy.footer.privacy}</a><a href={TERMS_URL}>{pageCopy.footer.eula}</a><a href={`mailto:${SUPPORT_EMAIL}`}>{pageCopy.footer.support}</a></nav></div></footer>

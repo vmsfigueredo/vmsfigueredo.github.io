@@ -37,9 +37,9 @@
 />
 
 <Hero />
-<Services />
 <Projects />
+<Services />
 <Experience />
-<Travel />
 <Writing posts={data.posts} />
+<Travel />
 <Contact />

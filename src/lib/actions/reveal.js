@@ -1,30 +1,30 @@
 /**
- * Svelte action: adds `.in` when the node scrolls into view (once).
- * Respects prefers-reduced-motion via CSS in app.css.
+ * Svelte action: one reveal, the first time the node scrolls into view.
+ *
+ * The markup carries `data-reveal="mask" | "rise"` or the `.rule` class, and is visible
+ * by default. Only nodes still below the fold get `data-pending`, so content never
+ * depends on JavaScript, and nothing moves when the visitor prefers reduced motion.
+ *
  * @param {HTMLElement} node
- * @param {{ delay?: number }} [params]
+ * @param {{ delay?: number, threshold?: number, onenter?: () => void }} [params]
  */
-export function reveal(node, params = {}) {
-	node.classList.add('reveal');
-	if (params.delay) node.style.animationDelay = `${params.delay}ms`;
+export function reveal(node, { delay = 0, threshold = 0.15, onenter } = {}) {
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	if (node.getBoundingClientRect().top < window.innerHeight) return;
+
+	node.dataset.pending = '';
+	if (delay) node.style.setProperty('--delay', `${delay}ms`);
 
 	const observer = new IntersectionObserver(
-		(entries) => {
-			for (const entry of entries) {
-				if (entry.isIntersecting) {
-					node.classList.add('in');
-					observer.unobserve(node);
-				}
-			}
+		([entry]) => {
+			if (!entry.isIntersecting) return;
+			observer.disconnect();
+			delete node.dataset.pending;
+			onenter?.();
 		},
-		{ threshold: 0.12 }
+		{ threshold }
 	);
-
 	observer.observe(node);
 
-	return {
-		destroy() {
-			observer.disconnect();
-		}
-	};
+	return { destroy: () => observer.disconnect() };
 }

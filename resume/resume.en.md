@@ -1,77 +1,67 @@
 ---
 pdf_options:
   format: A4
-  margin: 22mm 18mm
+  margin: 9mm 15mm
 css: |-
   * { font-family: 'Helvetica Neue', Arial, sans-serif; color: #1f2328; }
-  h1 { font-size: 26px; margin: 0 0 2px; text-align: center; }
+  h1 { font-size: 24px; margin: 0 0 2px; text-align: center; }
   .subtitle { text-align: center; color: #57606a; font-size: 12px; margin-bottom: 14px; }
-  h2 { font-size: 15px; border-bottom: 2px solid #1a7f37; padding-bottom: 3px; margin: 20px 0 8px; color: #1a7f37; }
-  h3 { font-size: 13px; margin: 12px 0 0; }
+  h2 { font-size: 15px; border-bottom: 2px solid #1a7f37; padding-bottom: 3px; margin: 8px 0 4px; color: #1a7f37; }
+  h3 { font-size: 12.5px; margin: 5px 0 0; }
   .meta { color: #57606a; font-size: 11px; margin: 0 0 4px; }
-  ul { margin: 4px 0 8px; padding-left: 18px; }
-  li { font-size: 11.5px; margin-bottom: 2px; line-height: 1.4; }
-  p { font-size: 11.5px; line-height: 1.4; }
+  ul { margin: 2px 0 4px; padding-left: 18px; }
+  li { font-size: 11.5px; margin-bottom: 1px; line-height: 1.35; }
+  p { font-size: 11.5px; line-height: 1.4; margin: 3px 0; }
   a { color: #1a7f37; text-decoration: none; }
-  .tag { font-size: 10px; color: #8250df; }
+  h3 + p { margin: 1px 0 2px; }
   h2, h3, .meta { break-after: avoid; page-break-after: avoid; }
   li { break-inside: avoid; }
 ---
 
-# Vitor Marileu S. de Figueredo Filho
+# Vitor F.
 
 <p class="subtitle">me@vitorfigueredo.dev &nbsp;|&nbsp; linkedin.com/in/vmsfigueredo &nbsp;|&nbsp; Tech Lead &amp; Senior Full Stack Developer</p>
 
 ## Summary
 
-Tech Lead and Senior Full Stack Developer with nearly 10 years building web systems. I lead teams, define architecture, and ship resilient, high-performance applications in PHP (Laravel), React, .NET (C#) and React Native — from public-sector oversight platforms to enterprise logistics integrations.
+Tech Lead and Senior Full Stack Developer with nearly 10 years building web systems. Tech Lead at two companies. I lead teams, define architecture and ship applications in PHP (Laravel), React, .NET (C#) and React Native, from public-sector oversight platforms to enterprise logistics integrations.
 
 ## Experience
 
 ### Tech Lead | Senior Full Stack Developer — Join Tecnologia
-<p class="meta">Jan 2024 – present · Porto Alegre, BR (Remote)</p>
+<p class="meta">2024 – present · Porto Alegre, BR (Remote)</p>
 
-- Promoted to Tech Lead after 3 months: technical coordination, code review, and stakeholder alignment.
-- Leading a large-scale public-sector oversight platform — one of the largest of its kind in Latin America.
-- Aligning expectations and technical feasibility directly with government stakeholders.
-- Full stack development with PHP (Laravel 11) and ReactJS; MySQL and Elasticsearch integrations.
-- Optimized and scaled the system for high performance and maintainability in a critical project.
-
-<p class="tag">PHP · Laravel 11 · ReactJS · MySQL · Elasticsearch</p>
-
-### Senior Full Stack Developer (Contract) — Simply PHP
-<p class="meta">Nov 2024 – Jan 2025 · Montreal, CA (Remote)</p>
-
-- Delivered an API integrating an enterprise manufacturer's legacy systems with a third-party logistics tracking platform.
-- Aligned scope and technical requirements with international stakeholders.
-- Focused on system integration, data reliability, and performance in a distributed environment.
-
-<p class="tag">PHP · API Integration · Logistics</p>
+- Lead 5 developers on one of the largest public-sector oversight platforms in Latin America.
+- Cut a critical search over 6M+ people from 6 s to 300 ms per request by moving it from MySQL to Elasticsearch/MongoDB.
+- Reorganized the codebase and set team standards, improving developer experience.
+- Negotiate scope and technical feasibility directly with government stakeholders.
 
 ### Tech Lead | Full Stack Developer — Rehagro
-<p class="meta">Oct 2022 – Oct 2024 · Belo Horizonte, BR (Remote)</p>
+<p class="meta">2022 – 2024 · Belo Horizonte, BR (Remote)</p>
 
-- Promoted to Tech Lead after 12 months, leading 5 developers on code quality, mentorship and support.
-- Ran SCRUM ceremonies: dailies, planning, reviews, retrospectives.
-- Defined system architecture, tech decisions, and complex integrations with continuous deployment.
-- Full stack with Laravel (PHP), .NET (C#), React (JS/TS) and React Native.
+- Led a team of 5 developers; ran SCRUM ceremonies and mentored on code quality.
+- Started a farm management app tracking disease, fungi and progress of animals and crops.
+- Took part in architecture decisions for web and mobile products, with continuous deployment.
 
-<p class="tag">Laravel · .NET / C# · React · React Native · MySQL</p>
-
-### Full Stack Web Developer — VFTec / Freelance
+### Full Stack Web Developer — VFTech (own company)
 <p class="meta">2019 – 2022 · Brasília, BR</p>
 
-- Freelance and contract full stack web development.
+- Custom websites and web systems for clients.
 
-### Volunteer Missionary — The Church of Jesus Christ of Latter-day Saints
+### Volunteer Missionary
 <p class="meta">2017 – 2019 · Curitiba, BR</p>
 
-- Two years of volunteer missionary service in Curitiba, Brazil.
+- Led 6 missionary pairs, following each one's progress; daily outreach and follow-ups.
 
 ### Web Developer — Freelance
 <p class="meta">2015 – 2017</p>
 
-- First projects: custom websites and web systems as a freelancer.
+## Selected work
+
+- **Sigebra** (creator): school management platform; turned days of manual work by several people into hours by one. 8+ schools signed.
+- **Medical board exam platform** (client of VFTech): enrollment and payments; client revenue of R$2.6M+ through the system, with fewer support tickets and faster delivery than the previous provider.
+- **mcplens** (creator): local semantic code search that cuts Claude Code token usage by 70–85%.
+- **Simply PHP, Montreal** (client of VFTech): rewrote a production legacy system and added live shipment tracking (Samsara), considerably reducing lost packages.
 
 ## Skills
 
@@ -79,13 +69,9 @@ Tech Lead and Senior Full Stack Developer with nearly 10 years building web syst
 - **Frameworks:** Laravel, ReactJS, React Native, Flutter, .NET
 - **Databases:** MySQL, MongoDB, SQLite, Redis, Elasticsearch
 - **DevOps & Tools:** Azure DevOps, JIRA, Git, GitHub, GitLab, BitBucket
-- **Languages spoken:** Portuguese (Native), English — Upper Intermediate: CEFR B2 ([certificate](https://certs.duolingo.com/u6fsdz9rljb1fxwq))
+- **Languages spoken:** Portuguese, English
 
 ## Education
 
-- **BS in Cybersecurity (in progress)** — Ensign College, Salt Lake City, UT · Aug 2026 –
 - **Postgrad — Software Architecture & AI Solutions** — Faculdade XP · 2024
 - **Bachelor's in Computer Engineering** — FACISA · 2023
-- **MBA — Database Administration** — Faculdade Ágora · 2021
-- **MBA — Full Stack Web Development** — Faculdade Ágora · 2021
-- **Associate — Systems Analysis & Development** — FATEC Alto Paranaíba · 2019

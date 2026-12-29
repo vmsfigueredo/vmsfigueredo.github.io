@@ -69,6 +69,7 @@ test('parses frontmatter and renders safe Markdown with stable unique heading id
 	assert.match(post.html, /<h2 id="domain-boundaries">/);
 	assert.match(post.html, /<table>/);
 	assert.match(post.html, /class="language-js"/);
+	assert.match(post.html, /<pre tabindex="0">/);
 	assert.doesNotMatch(post.html, /<script|javascript:/);
 	assert.equal(post.slug, 'domain-boundaries');
 	assert.equal(post.url, '/blog/en/domain-boundaries/');

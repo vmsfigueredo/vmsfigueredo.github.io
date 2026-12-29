@@ -7,7 +7,7 @@ tags: ["Leadership", "Architecture", "Teams"]
 translationKey: "technical-leadership"
 ---
 
-My path into technical leadership grew from delivery work. At a previous company, I was promoted to Tech Lead after twelve months and led five developers. At Join Tecnologia, I was promoted after three months, adding technical coordination, code review and stakeholder alignment to my full-stack responsibilities.
+My path into technical leadership grew from delivery work. At a previous company, I led five developers as Tech Lead. At Join Tecnologia, I added technical coordination, code review and stakeholder alignment to my full-stack responsibilities.
 
 ## Make decisions visible
 

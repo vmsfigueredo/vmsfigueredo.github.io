@@ -117,8 +117,11 @@ function renderMarkdown(markdown) {
 			h4: ['id'],
 			h5: ['id'],
 			h6: ['id'],
-			img: ['src', 'alt', 'title', 'width', 'height', 'loading']
+			img: ['src', 'alt', 'title', 'width', 'height', 'loading'],
+			pre: ['tabindex']
 		},
+		// Long lines scroll sideways, so code blocks must be reachable by keyboard.
+		transformTags: { pre: sanitizeHtml.simpleTransform('pre', { tabindex: '0' }) },
 		allowedSchemes: ['http', 'https', 'mailto'],
 		allowedSchemesByTag: { img: ['https'] },
 		allowProtocolRelative: false

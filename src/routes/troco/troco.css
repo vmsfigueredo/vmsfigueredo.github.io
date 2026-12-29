@@ -231,11 +231,10 @@
 .troco-page .import-copy .section-description { color: var(--muted); }
 .troco-page .import-copy .check-list { margin-top: 32px; }
 .troco-page .import-note { margin-top: 28px; font-size: 11px; color: var(--muted); }
-.troco-page .import-next { display: flex; gap: 18px; align-items: flex-start; margin-top: 36px; padding: 24px; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius-card); max-width: 520px; }
-.troco-page .import-next-icon { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border-radius: var(--radius-control); background: var(--accent-soft); color: var(--accent-text); }
-.troco-page .import-next .soon-badge { background: var(--accent-soft); border-color: transparent; }
-.troco-page .import-next h3 { margin-top: 12px; font-size: 19px; line-height: 1.25; letter-spacing: -.02em; }
-.troco-page .import-next p:not(.eyebrow) { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.troco-page .import-screenshot { display: flex; gap: 18px; align-items: flex-start; margin-top: 36px; padding: 24px; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius-card); max-width: 520px; }
+.troco-page .import-screenshot-icon { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border-radius: var(--radius-control); background: var(--accent-soft); color: var(--accent-text); }
+.troco-page .import-screenshot h3 { margin-top: 0; font-size: 19px; line-height: 1.25; letter-spacing: -.02em; }
+.troco-page .import-screenshot p:not(.eyebrow) { margin-top: 8px; color: var(--muted); font-size: 13px; }
 .troco-page .import-preview { position: relative; display: grid; justify-items: center; gap: 22px; padding-block: 20px; }
 .troco-page .import-preview::before { content: ''; position: absolute; width: min(400px, 100%); aspect-ratio: 1; border-radius: 50%; background: var(--surface); top: 50%; left: 50%; transform: translate(-50%, -56%); }
 .troco-page .import-phone { width: 240px; position: relative; aspect-ratio: 720 / 1565; }
@@ -254,7 +253,6 @@
 .troco-page .chip-list { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .troco-page .chip-list li { background: var(--raised); border-radius: var(--radius-control); padding: 8px 14px; font-size: 12px; }
 .troco-page .intelligence .privacy-small { margin-top: 20px; font-size: 11px; color: var(--muted); }
-.troco-page .final-inner .cta-hint { margin-top: 18px; font-size: 11px; max-width: 380px; color: var(--panel-muted); position: relative; z-index: 10; }
 /* Progressive enhancement: without JavaScript every section remains visible. */
 @media (prefers-reduced-motion: no-preference) {
   .troco-page .motion-ready:not(.has-entered) .enter { opacity: 0; transform: translateY(22px); }

@@ -27,19 +27,16 @@
 	});
 </script>
 
-<nav aria-label={title} class="text-[13px]">
-	<p class="mb-2.5 text-xs font-semibold tracking-[0.06em] text-muted-2 uppercase">{title}</p>
+<nav aria-label={title}>
+	<p class="label">{title}</p>
 	<ul>
 		{#each items as item (item.id)}
 			<li>
 				<a
 					href="#{item.id}"
+					class="small"
+					class:sub={item.level > 2}
 					aria-current={active === item.id ? 'location' : undefined}
-					class="block border-l-2 py-1.5 leading-snug transition-colors {item.level > 2
-						? 'pl-6'
-						: 'pl-3.5'} {active === item.id
-						? 'border-accent font-medium text-fg'
-						: 'border-border text-muted hover:text-fg'}"
 				>
 					{item.text}
 				</a>
@@ -47,3 +44,47 @@
 		{/each}
 	</ul>
 </nav>
+
+<style>
+	p {
+		margin-bottom: var(--space-3);
+	}
+	a {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: 2.25rem;
+		padding: 0.375rem 0 0.375rem 1.25rem;
+		line-height: 1.3;
+		color: var(--color-muted);
+		transition: color var(--dur-hover) ease-out;
+	}
+	/* The same road as the career timeline; the current stretch turns green. */
+	a::before,
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 6px;
+		background: var(--color-rule);
+	}
+	a::after {
+		background: var(--c-figure);
+		transform: scaleY(0);
+		transition: transform var(--dur-ui) var(--ease-out);
+	}
+	.sub {
+		padding-left: 2rem;
+	}
+	a[aria-current] {
+		color: var(--color-ink);
+	}
+	a[aria-current]::after {
+		transform: none;
+	}
+	@media (hover: hover) {
+		a:hover {
+			color: var(--color-ink);
+		}
+	}
+</style>

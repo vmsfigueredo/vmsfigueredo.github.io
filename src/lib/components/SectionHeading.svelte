@@ -1,21 +1,32 @@
 <script>
-	import { kicker as kickerClass } from '$lib/ui.js';
-
-	/** @type {{ kicker: string, title: string, lead?: string, id?: string, size?: 'lg' | 'md', class?: string }} */
-	let { kicker, title, lead, id, size = 'lg', class: className = '' } = $props();
+	/** @type {{ title: string, lead?: string, id?: string }} */
+	let { title, lead, id } = $props();
 </script>
 
-<div class="max-w-2xl {className}">
-	<p class={kickerClass}>{kicker}</p>
-	<h2
-		{id}
-		class="mt-2 font-extrabold tracking-[-0.025em] text-balance text-fg {size === 'lg'
-			? 'text-3xl leading-tight sm:text-[34px]'
-			: 'text-2xl leading-snug'}"
-	>
-		{title}
-	</h2>
-	{#if lead}
-		<p class="mt-3 text-base leading-relaxed text-muted">{lead}</p>
-	{/if}
+<div class="heading">
+	<h2 {id} class="h2">{title}</h2>
+	{#if lead}<p>{lead}</p>{/if}
 </div>
+
+<style>
+	.heading {
+		display: grid;
+		gap: var(--space-4) var(--gap);
+		margin-bottom: clamp(2rem, 4vw, 3.5rem);
+	}
+	p {
+		max-width: 26rem;
+		color: var(--color-muted);
+		text-wrap: pretty;
+	}
+	@media (min-width: 62rem) {
+		.heading {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: end;
+		}
+		p {
+			/* Sits on the title's baseline. */
+			padding-bottom: 0.4em;
+		}
+	}
+</style>
